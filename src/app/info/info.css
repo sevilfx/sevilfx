@@ -1,0 +1,57 @@
+.info-page header,
+.info-page nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.info-page header {
+  justify-content: space-between;
+  min-height: var(--header-h);
+}
+.info-page article {
+  width: min(740px, 100%);
+  margin: 60px auto 90px;
+}
+.info-page h1 {
+  font-size: clamp(43px, 6vw, 75px);
+}
+.info-page h2 {
+  font-size: clamp(24px, 4.8vw, 38px);
+  margin: 62px 0 24px;
+}
+.info-page h3 {
+  font-size: 22px;
+  margin-top: 28px;
+}
+.info-page section p {
+  font-size: 17px;
+  margin-top: 16px;
+  line-height: 1.7;
+  color: #474641;
+}
+.info-page nav {
+  margin-top: 24px;
+  font-size: 14px;
+}
+.info-page article a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.info-page article a:hover {
+  color: var(--accent-dark);
+}
+.info-page .check-label {
+  font-size: 15px;
+  margin: 18px 0;
+}
+.info-page small {
+  min-height: 20px;
+  display: block;
+}
+.info-page footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  font-size: 14px;
+  color: var(--muted);
+}

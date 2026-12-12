@@ -1,0 +1,328 @@
+.editor {
+  min-height: 100svh;
+  padding-bottom: 64px;
+}
+.studio-header {
+  gap: 36px;
+}
+.back-projects {
+  font-size: 14px;
+  color: var(--muted);
+}
+.edit-actions,
+.frame-tools,
+.frame-tools > div,
+.editor-head,
+.editor-meta,
+.edit-image-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.edit-actions {
+  margin-left: auto;
+}
+.editor-head {
+  justify-content: space-between;
+  margin: clamp(42px, 5.25vw, 90px) 0 40px;
+  gap: 20px;
+}
+.editor-head > div {
+  min-width: 0;
+}
+.editor-meta {
+  font-size: 14px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.editor-meta .project-state {
+  background: #eeede8;
+  font-size: 13px;
+}
+.editor-head h1 {
+  font-size: clamp(38px, 4.3vw, 64px);
+  line-height: 1.05;
+  text-wrap: wrap;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.063em;
+  margin: 15px 0;
+  font-weight: 530;
+}
+.editor-head .text-link {
+  font-size: 14px;
+  font-weight: 465;
+  color: var(--muted);
+}
+.editor-head .text-link:hover {
+  color: var(--accent-dark);
+}
+.editor main > .error {
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: #fff0ea;
+  margin-bottom: 28px;
+  overflow-wrap: anywhere;
+}
+.drop-photo {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(56px, 7vw, 105px) 24px;
+  border-radius: 26px;
+  align-items: center;
+  background: #f5f4ef;
+  text-align: center;
+  border: 1.5px dashed #cac8bf;
+}
+.drop-photo .status-icon {
+  background: var(--paper);
+  height: 72px;
+  width: 72px;
+  margin-bottom: 0;
+}
+.drop-photo h2 {
+  font-size: clamp(26px, 2.6vw, 38px);
+  margin: 22px 0 14px;
+  font-weight: 530;
+  letter-spacing: -0.059em;
+}
+.drop-photo p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 28px;
+  text-wrap: balance;
+}
+.drop-photo small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 20px;
+}
+.frame-tools {
+  justify-content: space-between;
+  margin: 0 0 22px;
+}
+.frame-tools .segment {
+  gap: 0;
+}
+.frame-tools .segment button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.frame-tools .text-link {
+  font-size: 14px;
+  margin-right: 8px;
+}
+.editor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 18px;
+}
+.edit-image {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  aspect-ratio: 1.16;
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  cursor: zoom-in;
+}
+.edit-image img {
+  object-fit: cover;
+  object-position: center 23%;
+  transition: transform 0.44s var(--ease-out);
+}
+.edit-image:hover img {
+  transform: scale(1.035);
+}
+.edit-image span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 30px;
+  background: #fffd;
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 490;
+}
+.edit-image svg {
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  color: var(--accent);
+  stroke: #fff;
+  filter: drop-shadow(0 1px 5px #0003);
+}
+.edit-image-info {
+  gap: 0;
+  padding: 9px 0;
+}
+.edit-image-info span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.edit-image-info button {
+  width: 31px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.edit-image-info button:hover:not(:disabled) {
+  color: var(--accent-dark);
+}
+.file-overlay {
+  position: fixed;
+  inset: 14px;
+  background: #fff9f3da;
+  border: 2px dashed var(--accent);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  z-index: 11;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+}
+.file-overlay span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(18px, 3vw, 46px);
+  pointer-events: none;
+  text-align: center;
+}
+.file-overlay svg {
+  color: var(--accent);
+  width: 48px;
+  height: 48px;
+}
+.upload-progress {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 15px;
+}
+.upload-progress span {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  border-left-color: transparent;
+  animation: rotate 0.8s infinite linear;
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (max-width: 1100px) {
+  .editor-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .editor .studio-header .brand {
+    display: none;
+  }
+  .studio-header {
+    gap: 12px;
+  }
+  .editor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .edit-actions {
+    gap: 7px;
+  }
+  .edit-actions .outline-btn {
+    width: 39px;
+    height: 39px;
+  }
+  .edit-actions .outline-btn span {
+    display: none;
+  }
+  .edit-actions .btn {
+    font-size: 13px;
+    padding-inline: 13px;
+    min-height: 39px;
+    gap: 5px;
+  }
+  .back-projects {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .editor-head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 28px 0;
+  }
+  .editor-head .btn {
+    min-height: 44px;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+  .editor-head h1 {
+    font-size: 36px;
+  }
+  .frame-tools,
+  .frame-tools > div:not(.segment) {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .frame-tools .segment button {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+  .frame-tools .icon-button {
+    width: 38px;
+    height: 38px;
+  }
+  .frame-tools .text-link {
+    font-size: 13px;
+  }
+  .editor-grid {
+    gap: 11px;
+  }
+  .edit-image {
+    border-radius: 11px;
+    aspect-ratio: 0.85;
+  }
+  .edit-image span {
+    font-size: 10px;
+    padding: 3px 7px;
+    top: 9px;
+    left: 9px;
+  }
+  .edit-image svg {
+    width: 17px;
+    top: 8px;
+    right: 9px;
+  }
+  .edit-image-info span {
+    font-size: 12px;
+  }
+  .edit-image-info {
+    padding: 4px 0;
+  }
+}
+@media (max-width: 390px) {
+  .editor .edit-actions .btn {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+  .editor .edit-actions .ink-btn svg {
+    display: none;
+  }
+  .editor .confirm-row .btn {
+    padding-inline: 10px;
+    font-size: 12px;
+  }
+}
