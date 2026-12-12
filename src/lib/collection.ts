@@ -13,7 +13,20 @@ const titles = {
 };
 
 export type ImageKey = keyof typeof titles;
-export const photoPath = (key: ImageKey) => `/series/${key}.jpg`;
+
+const photoUrls: Record<ImageKey, string> = {
+  sol: "https://pexels.com",
+  motion: "https://pexels.com",
+  silence: "https://pexels.com",
+  tide: "https://pexels.com",
+  bloom: "https://pexels.com",
+  alps: "https://pexels.com",
+  vow: "https://pexels.com",
+  shore: "https://pexels.com",
+  analog: "https://pexels.com",
+};
+
+export const photoPath = (key: ImageKey) => photoUrls[key];
 
 export function picture(key: ImageKey): Frame {
   const wide = key === "shore" || key === "analog";
