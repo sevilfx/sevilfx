@@ -14,27 +14,21 @@ const titles = {
 
 export type ImageKey = keyof typeof titles;
 
-const palettes: Record<ImageKey, [string, string, string]> = {
-  sol: ["#F6D365", "#FDA085", "#5C3A21"],
-  motion: ["#D4145A", "#FBB03B", "#FFF5F5"],
-  silence: ["#E0EAFC", "#CFDEF3", "#2C3E50"],
-  tide: ["#2193B0", "#6DD5ED", "#FFFFFF"],
-  bloom: ["#FF5F6D", "#FFC371", "#4A151B"],
-  alps: ["#56AB2F", "#A8E063", "#1B3B14"],
-  vow: ["#EECDA3", "#EF629F", "#3D1E26"],
-  shore: ["#4CA1AF", "#C4E0E5", "#1A363D"],
-  analog: ["#3E5151", "#DECBA4", "#F9F6F0"],
+const base = "https://wikimedia.org";
+
+const photoUrls: Record<ImageKey, string> = {
+  sol: base + "Woman_enjoying_a_sunny_day_outdoors.jpg?width=900",
+  motion: base + "Flamenco_dancer_3467.jpg?width=900",
+  silence: base + "White_horse_portrait.jpg?width=900",
+  tide: base + "Waves_on_Ocean_Coast.jpg?width=900",
+  bloom: base + "Poppies_in_a_field.jpg?width=900",
+  alps: base + "Tre_Cime_di_Lavaredo_from_west.jpg?width=900",
+  vow: base + "Wedding_couple_on_the_beach.jpg?width=900",
+  shore: base + "Porto_Covo_January_2014-10a.jpg?width=1200",
+  analog: base + "Zenit-E_with_Helios-44-2.jpg?width=1200",
 };
 
-function makeArtPoster(key: ImageKey): string {
-  const [c1, c2, text] = palettes[key];
-  const title = titles[key];
-  const ns = "http://" + "www.w3.org" + "/2000/svg";
-  const svg = `<svg xmlns="${ns}" width="912" height="1136" viewBox="0 0 912 1136"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="912" height="1136" fill="url(#g)"/><circle cx="456" cy="520" r="240" fill="${text}" fill-opacity="0.08"/><text x="50%" y="88%" text-anchor="middle" fill="${text}" font-family="Georgia, serif" font-size="38" letter-spacing="2" opacity="0.85">${title}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-}
-
-export const photoPath = (key: ImageKey) => makeArtPoster(key);
+export const photoPath = (key: ImageKey) => photoUrls[key];
 
 export function picture(key: ImageKey): Frame {
   const wide = key === "shore" || key === "analog";
