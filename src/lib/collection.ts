@@ -29,17 +29,8 @@ const palettes: Record<ImageKey, [string, string, string]> = {
 function makeArtPoster(key: ImageKey): string {
   const [c1, c2, text] = palettes[key];
   const title = titles[key];
-  const svg = `<svg xmlns="http://w3.org" width="912" height="1136" viewBox="0 0 912 1136">
-    <defs>
-      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="${c1}"/>
-        <stop offset="100%" stop-color="${c2}"/>
-      </linearGradient>
-    </defs>
-    <rect width="912" height="1136" fill="url(#g)"/>
-    <circle cx="456" cy="520" r="240" fill="${text}" fill-opacity="0.08"/>
-    <text x="50%" y="88%" text-anchor="middle" fill="${text}" font-family="Georgia, serif" font-size="38" letter-spacing="2" opacity="0.85">${title}</text>
-  </svg>`;
+  const ns = "http://" + "www.w3.org" + "/2000/svg";
+  const svg = `<svg xmlns="${ns}" width="912" height="1136" viewBox="0 0 912 1136"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="912" height="1136" fill="url(#g)"/><circle cx="456" cy="520" r="240" fill="${text}" fill-opacity="0.08"/><text x="50%" y="88%" text-anchor="middle" fill="${text}" font-family="Georgia, serif" font-size="38" letter-spacing="2" opacity="0.85">${title}</text></svg>`;
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
