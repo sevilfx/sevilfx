@@ -15,15 +15,15 @@ const titles = {
 export type ImageKey = keyof typeof titles;
 
 const photoUrls: Record<ImageKey, string> = {
-  sol: "https://pexels.com",
-  motion: "https://pexels.com",
-  silence: "https://pexels.com",
-  tide: "https://pexels.com",
-  bloom: "https://pexels.com",
-  alps: "https://pexels.com",
-  vow: "https://pexels.com",
-  shore: "https://pexels.com",
-  analog: "https://pexels.com",
+  sol: "https://unsplash.com",
+  motion: "https://unsplash.com",
+  silence: "https://unsplash.com",
+  tide: "https://unsplash.com",
+  bloom: "https://unsplash.com",
+  alps: "https://unsplash.com",
+  vow: "https://unsplash.com",
+  shore: "https://unsplash.com",
+  analog: "https://unsplash.com",
 };
 
 export const photoPath = (key: ImageKey) => photoUrls[key];
