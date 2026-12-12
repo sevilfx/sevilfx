@@ -14,19 +14,36 @@ const titles = {
 
 export type ImageKey = keyof typeof titles;
 
-const photoUrls: Record<ImageKey, string> = {
-  sol: "https://unsplash.com",
-  motion: "https://unsplash.com",
-  silence: "https://unsplash.com",
-  tide: "https://unsplash.com",
-  bloom: "https://unsplash.com",
-  alps: "https://unsplash.com",
-  vow: "https://unsplash.com",
-  shore: "https://unsplash.com",
-  analog: "https://unsplash.com",
+const palettes: Record<ImageKey, [string, string, string]> = {
+  sol: ["#F6D365", "#FDA085", "#5C3A21"],
+  motion: ["#D4145A", "#FBB03B", "#FFF5F5"],
+  silence: ["#E0EAFC", "#CFDEF3", "#2C3E50"],
+  tide: ["#2193B0", "#6DD5ED", "#FFFFFF"],
+  bloom: ["#FF5F6D", "#FFC371", "#4A151B"],
+  alps: ["#56AB2F", "#A8E063", "#1B3B14"],
+  vow: ["#EECDA3", "#EF629F", "#3D1E26"],
+  shore: ["#4CA1AF", "#C4E0E5", "#1A363D"],
+  analog: ["#3E5151", "#DECBA4", "#F9F6F0"],
 };
 
-export const photoPath = (key: ImageKey) => photoUrls[key];
+function makeArtPoster(key: ImageKey): string {
+  const [c1, c2, text] = palettes[key];
+  const title = titles[key];
+  const svg = `<svg xmlns="http://w3.org" width="912" height="1136" viewBox="0 0 912 1136">
+    <defs>
+      <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${c1}"/>
+        <stop offset="100%" stop-color="${c2}"/>
+      </linearGradient>
+    </defs>
+    <rect width="912" height="1136" fill="url(#g)"/>
+    <circle cx="456" cy="520" r="240" fill="${text}" fill-opacity="0.08"/>
+    <text x="50%" y="88%" text-anchor="middle" fill="${text}" font-family="Georgia, serif" font-size="38" letter-spacing="2" opacity="0.85">${title}</text>
+  </svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+export const photoPath = (key: ImageKey) => makeArtPoster(key);
 
 export function picture(key: ImageKey): Frame {
   const wide = key === "shore" || key === "analog";
